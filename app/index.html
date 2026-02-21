@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch File Renamer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📁 Batch File Renamer</h1>
+      <p class="subtitle">Prefix media files with usernames</p>
+    </header>
+
+    <main>
+      <!-- Configuration Section -->
+      <section class="card">
+        <h2>Configuration</h2>
+        
+        <div class="form-group">
+          <label for="folderPath">Target Folder</label>
+          <div class="input-with-button">
+            <input 
+              type="text" 
+              id="folderPath" 
+              value="C:\Users\jakeb\Downloads\imported"
+              placeholder="Select folder..."
+            >
+            <button id="browseBtn" class="btn-secondary">Browse</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username Prefix</label>
+          <input 
+            type="text" 
+            id="username" 
+            placeholder="e.g., __blondie__"
+            autocomplete="off"
+          >
+          <small>Spaces will be replaced with underscores. Special characters will be removed.</small>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inPlaceToggle">
+            <span>Rename in place (destructive)</span>
+          </label>
+          <small class="warning" id="inPlaceWarning" style="display: none;">
+            ⚠️ This will rename files in the original folder. Use with caution!
+          </small>
+          <small class="info" id="safeInfo">
+            ℹ️ Files will be copied to a "_renamed" subfolder (safe mode)
+          </small>
+        </div>
+
+        <button id="previewBtn" class="btn-primary">Generate Preview</button>
+      </section>
+
+      <!-- Preview Section -->
+      <section class="card" id="previewSection" style="display: none;">
+        <h2>Preview Changes</h2>
+        
+        <div id="previewStats" class="stats"></div>
+        
+        <div id="previewList" class="preview-list"></div>
+        
+        <div class="action-buttons">
+          <button id="executeBtn" class="btn-success">Execute Rename</button>
+          <button id="cancelBtn" class="btn-secondary">Cancel</button>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="card" id="resultsSection" style="display: none;">
+        <h2>Results</h2>
+        
+        <div id="resultsSummary" class="stats"></div>
+        
+        <div id="resultsErrors" class="errors-list"></div>
+        
+        <div class="action-buttons">
+          <button id="openFolderBtn" class="btn-primary">Open Output Folder</button>
+          <button id="newOperationBtn" class="btn-secondary">New Operation</button>
+        </div>
+      </section>
+
+      <!-- Status Messages -->
+      <div id="statusMessage" class="status-message"></div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
